@@ -10,7 +10,13 @@
     "experiments",
     "liveops",
     "node",
-    "server"
+    "server",
+    "product-analytics",
+    "mcp",
+    "ai-agent",
+    "lovable",
+    "nextjs",
+    "react"
   ],
   "homepage": "https://docs.gamebeast.gg",
   "repository": {
