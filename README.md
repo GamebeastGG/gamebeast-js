@@ -1,5 +1,14 @@
 # Gamebeast JavaScript SDKs
 
+Add analytics, experiments, and remote config to your web app, website, or Node.js backend in one step.
+
+```sh
+npm install @gamebeast/js    # browsers and web apps (public key)
+npm install @gamebeast/node  # Node.js and other servers (secret key)
+```
+
+Docs: [JavaScript SDK](https://docs.gamebeast.gg/sdk/javascript) and [Node.js SDK](https://docs.gamebeast.gg/sdk/node). AI agents can set it up for you through the [Gamebeast MCP server](https://docs.gamebeast.gg/docs/mcp).
+
 | Package                            | For                                                  | API key    |
 | ---------------------------------- | ---------------------------------------------------- | ---------- |
 | [`@gamebeast/js`](packages/js)     | Browsers, web apps, web workers                      | **Public** |
@@ -7,13 +16,6 @@
 | [`@gamebeast/core`](packages/core) | Internal, shared by both. Don't install it directly. | —          |
 
 Anything in a browser bundle is visible to your users, so never put a secret key in client code.
-
-```sh
-npm install @gamebeast/js    # web apps
-npm install @gamebeast/node  # servers
-```
-
-Docs: [docs.gamebeast.gg](https://docs.gamebeast.gg)
 
 ## Repository layout
 
