@@ -24,9 +24,9 @@ export function normalizeEnvironment(input: string): string | undefined {
 }
 
 /**
- * The v1 routes (marker ingestion, cohort membership) predate environment aliases: they pick the
- * environment from an `isstudio` boolean — `false` is production, `true` is development — and cannot
- * address any other environment.
+ * The `isstudio` boolean v1 routes (marker ingestion, cohort membership) read before sdk-contract
+ * 1.4.0: `false` is production, `true` is development, and no other environment can be named. The
+ * SDK sends it beside the `environment` alias, which wins on a current backend.
  */
 export type LegacyEnvironmentMapping =
   { supported: true; isStudio: boolean } | { supported: false; isStudio: true };

@@ -647,7 +647,11 @@ describe("GamebeastServer cohorts", () => {
 
     const requests = backend.requestsTo("POST /sdk/v1/cohorts/membership");
     expect(requests).toHaveLength(1);
-    expect(requests[0]?.headers).toMatchObject({ isstudio: "true", authorization: "gb_sk_test" });
+    expect(requests[0]?.headers).toMatchObject({
+      environment: "development",
+      isstudio: "true",
+      authorization: "gb_sk_test",
+    });
     expect((requests[0]?.body as { userIds: string[] }).userIds.sort()).toEqual([
       "alice",
       "bob",
@@ -723,6 +727,7 @@ describe("GamebeastServer markers and lifecycle", () => {
     const [request] = backend.requestsTo("POST /sdk/v1/markers");
     expect(request?.headers).toMatchObject({
       serverid: "server-1",
+      environment: "production",
       isstudio: "false",
       sdkversion: `gamebeast-node/${SDK_VERSION}`,
     });

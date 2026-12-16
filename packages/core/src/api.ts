@@ -309,18 +309,18 @@ export class ApiClient {
   }
 
   /**
-   * Authentication and environment headers. `/sdk/v2/*` takes the environment as an alias;
-   * `/sdk/v1/*` only understands the `isstudio` boolean, and defaults a missing one to `true`
-   * (development), so it is always sent explicitly.
+   * Authentication and environment headers. Every route takes the environment as an alias in
+   * `environment` (`/sdk/v1/*` since sdk-contract 1.4.0, where it wins over `isstudio`). `/sdk/v1/*`
+   * also gets the `isstudio` boolean it read before, for a backend that predates 1.4.0: a missing
+   * one means `true` (development), so it is always sent.
    */
   private baseHeaders(path: RequestSpec["path"]): Record<string, string> {
     const headers: Record<string, string> = {
       authorization: this.options.apiKey,
       sdkversion: this.sdkVersionHeader,
     };
-    if (path.startsWith("v2/")) {
-      headers.environment = this.options.environment;
-    } else {
+    headers.environment = this.options.environment;
+    if (!path.startsWith("v2/")) {
       headers.isstudio = toLegacyEnvironment(this.options.environment).isStudio ? "true" : "false";
     }
     if (this.options.projectId !== undefined)
