@@ -1,5 +1,16 @@
 # @gamebeast/node
 
+## 1.2.0
+
+### Minor Changes
+
+- 9933aff: Markers and cohort checks reach custom environments. The SDK now sends the `environment` key to the `/sdk/v1/*` routes too, so `environment: "staging"` applies to every call instead of falling back to development for markers and cohorts. The startup warning about it is gone. `isstudio` is still sent for older backends.
+
+### Patch Changes
+
+- Updated dependencies [9933aff]
+  - @gamebeast/core@1.2.0
+
 ## 1.1.0
 
 ### Minor Changes
