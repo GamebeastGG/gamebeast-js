@@ -278,6 +278,7 @@ describe("GamebeastClient markers", () => {
     const [request] = backend.requestsTo("POST /sdk/v1/markers");
     expect(request?.headers).toMatchObject({
       authorization: "gb_pk_test",
+      environment: "production",
       isstudio: "false",
       sdkversion: `gamebeast-js/${SDK_VERSION}`,
     });
@@ -311,7 +312,23 @@ describe("GamebeastClient markers", () => {
     const { client } = createClient(backend, { environment: "studio" });
     client.markers.send("e");
     await client.flush();
-    expect(backend.requestsTo("POST /sdk/v1/markers")[0]?.headers.isstudio).toBe("true");
+    expect(backend.requestsTo("POST /sdk/v1/markers")[0]?.headers).toMatchObject({
+      environment: "development",
+      isstudio: "true",
+    });
+  });
+
+  it("sends markers to a custom environment by its key, without a warning", async () => {
+    const backend = new FakeBackend().on("POST /sdk/v1/markers", { body: {} });
+    const { client, lines } = createClient(backend, { environment: "My Staging" });
+    client.markers.send("e");
+    await client.flush();
+    // The key wins on the backend; isstudio is only read by a backend older than sdk-contract 1.4.0.
+    expect(backend.requestsTo("POST /sdk/v1/markers")[0]?.headers).toMatchObject({
+      environment: "my-staging",
+      isstudio: "true",
+    });
+    expect(lines.filter((line) => line.level === "warn")).toStrictEqual([]);
   });
 
   it("persists markers when the page is hidden offline and sends them on the next load", async () => {

@@ -1,12 +1,7 @@
 import type { FetchLike } from "./http";
 import type { SdkIdentity } from "./api";
 import { ApiClient, DEFAULT_API_URL } from "./api";
-import {
-  DEVELOPMENT_ENVIRONMENT,
-  PRODUCTION_ENVIRONMENT,
-  normalizeEnvironment,
-  toLegacyEnvironment,
-} from "./environment";
+import { PRODUCTION_ENVIRONMENT, normalizeEnvironment } from "./environment";
 import type { GamebeastLogger } from "./logger";
 import { Logger } from "./logger";
 import type { ResponseValidator } from "./validation";
@@ -83,14 +78,6 @@ export function resolveBaseOptions(
   }
 
   const logger = new Logger(options.logger, options.debug === true);
-
-  if (!toLegacyEnvironment(environment).supported) {
-    logger.warn(
-      `Environment '${environment}': configurations and experiments use it, but markers and cohort ` +
-        `checks can only target '${PRODUCTION_ENVIRONMENT}' or '${DEVELOPMENT_ENVIRONMENT}' and are ` +
-        `sent to '${DEVELOPMENT_ENVIRONMENT}'.`
-    );
-  }
 
   const api = new ApiClient({
     apiKey: options.apiKey.trim(),
