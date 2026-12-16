@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Gamebeast JavaScript and Node.js SDKs",
+  "description": "Gamebeast for apps, websites, and games built with JavaScript or TypeScript: product analytics events (markers), remote config, A/B test experiments, and cohorts. @gamebeast/js runs in browsers with a public SDK key; @gamebeast/node runs on Node.js, Bun, Deno, and edge runtimes with a secret key.",
+  "folders": ["packages/js", "packages/node"],
+  "excludeFolders": ["src", "test", "scripts", "dist"],
+  "excludeFiles": ["CHANGELOG.md", "LICENSE"],
+  "rules": [
+    "Use @gamebeast/js in browser code with a public SDK key, and @gamebeast/node on servers with a secret key read from an environment variable. Never put a secret key in client code.",
+    "Create one GamebeastClient per page, as a module-level singleton.",
+    "Configuration paths start with the configuration alias, for example \"GameSettings.PlayerSpeed\". Pass a default value to configs.get.",
+    "In the browser, call identify(user.id) after sign-in and resetIdentity() after sign-out. On the server, pass distinctId with each call.",
+    "Send analytics events with markers.send(eventName, properties)."
+  ]
+}
